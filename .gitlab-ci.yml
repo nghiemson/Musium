@@ -1,0 +1,29 @@
+image: docker:latest
+
+services:
+  - docker:dind
+
+stages:
+  #  - build
+  - test
+#  - deploy
+
+#build_android:
+#  stage: build
+#  script:
+#    - flutter build apk
+
+test_android:
+  stage: test
+  script:
+    - echo "done"
+#    - docker run --rm -v $PWD:/app -w /app flutter flutter test
+
+#deploy_to_firebase:
+#  stage: deploy
+#  image: google/cloud-sdk
+#  script:
+#    - gcloud auth activate-service-account --key-file=firebase-service-account.json
+#    - firebase appdistribution:distribute build/app/outputs/flutter-apk/app-release.apk --app com.example.myapp --release-notes "New release available!" --token $FIREBASE_TOKEN
+#  only:
+#    - master

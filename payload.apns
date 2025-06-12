@@ -1,0 +1,14 @@
+{
+  "aps": {
+    "alert": {
+      "title": "Tiêu để của thông bão",
+      "body": "Nội dung của thông báo",
+      "subtitle": "Tiêu đề phụ của thông báo"
+    },
+    "sound": "notification.wav",
+    "badge": 0,
+    "data": {
+      "content": "Hello World!"
+    }
+  }
+}

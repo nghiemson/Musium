@@ -1,0 +1,121 @@
+name: musium
+description: A new Flutter project.
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+version: 0.0.1+1
+
+environment:
+  sdk: '>=3.0.5 <4.0.0'
+
+dependencies:
+  # core
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # state management
+  get: ^5.0.0-release-candidate-9.3.2
+
+  # network
+  dio: ^5.1.1
+  jwt_decoder: ^2.0.1
+  connectivity_plus: ^6.0.5
+
+  # ui
+  cupertino_icons: ^1.0.2
+  pull_to_refresh: ^2.0.0
+  flutter_easyloading: ^3.0.5
+  flutter_spinkit: ^5.1.0
+  flutter_svg: ^2.0.5
+  cached_network_image: ^3.2.3
+
+  # storage
+  shared_preferences: ^2.5.3
+  flutter_secure_storage: ^9.2.2
+
+  # utils
+  path_provider: ^2.0.15
+  path: ^1.8.2
+  collection: ^1.17.0
+  permission_handler: ^10.2.0
+  copy_with_extension: ^5.0.2
+  json_annotation: ^4.8.1
+  url_launcher: ^6.1.11
+  intl: ^0.19.0
+  get_it: ^7.6.0
+  device_info_plus: ^11.3.0
+  frontend_server_client: ^4.0.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+#  integration_test:
+#    sdk: flutter
+
+  #analysis
+  lint: ^2.1.2
+  flutter_lints: ^2.0.0
+
+  # gen
+  json_serializable: ^6.6.1
+  build_runner: ^2.4.2
+  flutter_gen: ^5.3.0
+  flutter_gen_runner: ^5.3.0
+  copy_with_extension_gen: ^5.0.2
+
+  # App Config
+  # dart pub run flutter_launcher_icons -f flutter_launcher_icons.yaml
+  flutter_launcher_icons: ^0.13.1
+  # dart run flutter_native_splash:create --path=flutter_native_splash.yaml
+  flutter_native_splash: ^2.3.1
+
+  # util
+  logger: ^2.0.1
+
+flutter_gen:
+  output: lib/theme/gen/ # Optional (default: lib/gen/)
+  line_length: 80 # Optional (default: 80)
+  assets:
+    outputs:
+#      Assets.imagesChip
+      style: camel-case
+
+#    Assets.images_chip
+#    style: snake-case
+
+#    Assets.images.chip (default style)
+#    style: dot-delimiter
+  integrations:
+    flutter_svg: true
+    flare_flutter: false
+    rive: true
+    lottie: true
+  colors:
+    inputs:
+      - assets/color/colors.xml
+    outputs:
+      class_name: SavisColor
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/icons/
+
+  fonts:
+    - family: Roboto-Light
+      fonts:
+        - asset: assets/fonts/roboto/Roboto-Light.ttf
+          weight: 200
+    - family: Roboto-Regular
+      fonts:
+        - asset: assets/fonts/roboto/Roboto-Regular.ttf
+          weight: 400
+    - family: Roboto-Medium
+      fonts:
+        - asset: assets/fonts/roboto/Roboto-Medium.ttf
+          weight: 500
+    - family: Roboto-Bold
+      fonts:
+        - asset: assets/fonts/roboto/Roboto-Bold.ttf
+          weight: 700

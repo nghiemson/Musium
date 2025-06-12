@@ -1,0 +1,21 @@
+# dart run flutter_native_splash:create --path=flutter_native_splash.yaml
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: assets/splash_app.png
+  color_dark: "#ffffff"
+  image_dark: assets/splash_app.png
+
+  android_12:
+    image: assets/splash_app.png
+    icon_background_color: "#ffffff"
+    image_dark: assets/splash_app.png
+    icon_background_color_dark: "#000000"
+
+  web: false
+
+# App icon without an icon background:
+# This should be 1152×1152 pixels, and fit within a circle 768 pixels in diameter.
+#
+# App icon with an icon background:
+# This should be 960×960 pixels, and fit within a circle 640 pixels in diameter.

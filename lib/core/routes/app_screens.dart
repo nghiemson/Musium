@@ -10,5 +10,9 @@ class AppScreens {
       name: AppRoutes.login_screen,
       page: LoginScreen.new,
     ),
+    GetPage<dynamic>(
+      name: AppRoutes.onboarding_screen,
+      page: LoginScreen.new,
+    ),
   ];
 }

@@ -8,7 +8,7 @@ class ApiClient {
   final LocalStorageImpl localStorage;
   final StorageService _secureStorage = StorageService();
   final Dio dio;
-  late SavisInterceptors _interceptors;
+  late MusiumInterceptors _interceptors;
   final CancelToken cancelToken = CancelToken();
 
   ApiClient(
@@ -18,7 +18,7 @@ class ApiClient {
     dio.options.baseUrl = Constants.baseUrl;
     dio.options.connectTimeout = const Duration(minutes: 3);
     dio.options.receiveTimeout = const Duration(minutes: 3);
-    _interceptors = SavisInterceptors(localStorage);
+    _interceptors = MusiumInterceptors(localStorage);
     dio.interceptors.add(_interceptors);
   }
 

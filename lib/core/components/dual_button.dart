@@ -33,8 +33,8 @@ class DualBottomButton extends StatelessWidget {
           child: SecondaryButton(
             label: label1,
             onPressed: onTap1,
-            bgColor: SavisColor.primary50,
-            labelStyle: SavisStyle.bodySemiBold.primary300,
+            bgColor: MusiumColor.primary5,
+            labelStyle: MusiumStyle.bodySemiBold.primary3,
             isDisabled: isDisable,
           ),
         ),

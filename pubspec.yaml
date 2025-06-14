@@ -29,6 +29,7 @@ dependencies:
   flutter_spinkit: ^5.1.0
   flutter_svg: ^2.0.5
   cached_network_image: ^3.2.3
+  smooth_page_indicator: ^1.2.1
 
   # storage
   shared_preferences: ^2.5.3
@@ -87,20 +88,21 @@ flutter_gen:
 #    style: dot-delimiter
   integrations:
     flutter_svg: true
-    flare_flutter: false
+#    flare_flutter: false
     rive: true
     lottie: true
   colors:
     inputs:
       - assets/color/colors.xml
     outputs:
-      class_name: SavisColor
+      class_name: MusiumColor
 
 flutter:
   uses-material-design: true
 
   assets:
     - assets/icons/
+    - assets/images/
 
   fonts:
     - family: Roboto-Light

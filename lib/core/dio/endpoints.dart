@@ -63,6 +63,6 @@ class Endpoints {
 
   static const String getAuthorizationSdkToken =
       'https://uat.api-m.digital-id.vn/token';
-      // 'https://sandbox-apim.savis.vn/token';
+      // 'https://sandbox-apim.vn/token';
   static const String getHostToHostToken = Constants.hostToHost;
 }

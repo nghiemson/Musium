@@ -14,7 +14,7 @@ class PrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.isLoading = false,
     this.bgColor,
-    this.textColor = SavisColor.textLight,
+    this.textColor,
     this.prefixIconColor = Colors.white,
     this.suffixIconColor = Colors.white,
     this.isDisabled = false,
@@ -27,7 +27,7 @@ class PrimaryButton extends StatelessWidget {
   final bool isLoading;
   final bool isDisabled;
   final Color? bgColor;
-  final Color textColor;
+  final Color? textColor;
   final Color prefixIconColor;
   final Color suffixIconColor;
   final bool hasBorder;
@@ -36,21 +36,30 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 56,
+      decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: MusiumColor.primary3.withAlpha(100),
+              spreadRadius: 0.1,
+              blurRadius: 25,
+            )
+          ]
+      ),
       child: TextButton(
         style: ButtonStyle(
-          elevation: MaterialStateProperty.all(0),
+          elevation: WidgetStateProperty.all(0),
           overlayColor:
-          MaterialStateProperty.all(Colors.lightBlue),
-          backgroundColor: MaterialStateProperty.all(
-            isDisabled ? SavisColor.neutral400 : (bgColor ?? SavisColor.primary300),
+          WidgetStateProperty.all(Colors.lightBlue),
+          backgroundColor: WidgetStateProperty.all(
+            isDisabled ? MusiumColor.neutral400 : (bgColor ?? MusiumColor.primary3),
           ),
-          padding: MaterialStateProperty.all(EdgeInsets.zero),
-          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+          padding: WidgetStateProperty.all(EdgeInsets.zero),
+          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
               side: BorderSide(
                 color: hasBorder ? Colors.yellowAccent : Colors.transparent,
               ),
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(50),
             ),
           ),
         ),
@@ -77,7 +86,7 @@ class PrimaryButton extends StatelessWidget {
               Container(),
             LabelWidget(
               label: label,
-              textColor: textColor,
+              textColor: textColor ?? Colors.white,
             ),
             if (suffixIcon != null)
               SuffixWidget(
@@ -163,7 +172,7 @@ class LabelWidget extends StatelessWidget {
       height: 28,
       child: Text(
         label,
-        style: const TextStyle(),
+        style: TextStyle(color: textColor, fontSize: 16),
       ),
     );
   }

@@ -11,12 +11,13 @@
 
     <!--  Other Color  -->
     <color name="black">#000000</color>
+    <color name="white">#ffffff</color>
+    <color name="background1">#121111</color>
+    <color name="background2">#1E1E1E</color>
 
     <!--  Text Color  -->
-    <color name="text_primary">#212839</color>
+    <color name="text_primary">#8A9A9D</color>
     <color name="text_secondary">#545E75</color>
-    <color name="text_tertiary">#8A95AB</color>
-    <color name="text_light">#FCFDFE</color>
 
     <!--  Neutral Color  -->
     <color name="neutral_900">#121417</color>
@@ -31,13 +32,11 @@
     <color name="white">#FFFFFF</color>
 
     <!--  Primary Color  -->
-    <color name="primary_500">#003E77</color>
-    <color name="primary_400">#045096</color>
-    <color name="primary_300">#146CB9</color>
-    <color name="primary_200">#2893E8</color>
-    <color name="primary_100">#68B4F0</color>
-    <color name="primary_75">#C6E2F9</color>
-    <color name="primary_50">#E7F3FD</color>
+    <color name="primary_1">#1DB1B7</color>
+    <color name="primary_2">#44D7DD</color>
+    <color name="primary_3">#00C2CB</color>
+    <color name="primary_4">#A6F3FF</color>
+    <color name="primary_5">#446266</color>
 
     <!--  State Color  -->
     <color name="error_300">#F5222D</color>

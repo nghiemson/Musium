@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:musium/theme/gen/colors.gen.dart';
 
-extension SavisStyle on TextStyle {
+extension MusiumStyle on TextStyle {
   // Text Style
   /// * [fontFamily] = Roboto-Bold
   static final TextStyle bold = const TextStyle(fontFamily: 'Roboto-Bold');
@@ -200,43 +200,43 @@ extension SavisStyle on TextStyle {
 
   // Text Style -> Avatar
   ///[fontFamily] = Roboto-Medium, [fontSize] = 24,
-  ///[fontWeight] = FontWeight.w700, [color] = SavisColor.white
+  ///[fontWeight] = FontWeight.w700, [color] = MusiumColor.white
   static final TextStyle superSize = const TextStyle(
-    color: SavisColor.white,
+    color: MusiumColor.white,
     fontSize: 24,
     fontWeight: FontWeight.w700,
     fontFamily: 'Roboto-Medium',
   );
 
   ///[fontFamily] = Roboto-Medium , [fontSize] = 16,
-  ///[fontWeight] = FontWeight.w700, [color] = SavisColor.neutral500
+  ///[fontWeight] = FontWeight.w700, [color] = MusiumColor.neutral500
   static final TextStyle big = const TextStyle(
-    color: SavisColor.neutral500,
+    color: MusiumColor.neutral500,
     fontSize: 16,
     fontWeight: FontWeight.w700,
     fontFamily: 'Roboto-Medium',
   );
 
   ///[fontFamily] = Roboto-Medium , [fontSize] = 16,
-  ///[fontWeight] = FontWeight.w700, [color] = SavisColor.neutral500
+  ///[fontWeight] = FontWeight.w700, [color] = MusiumColor.neutral500
   static final TextStyle mediumAvatar = const TextStyle(
-    color: SavisColor.neutral500,
+    color: MusiumColor.neutral500,
     fontSize: 16,
     fontWeight: FontWeight.w700,
     fontFamily: 'Roboto-Medium',
   );
 
   ///[fontFamily] = Roboto-Medium , [fontSize] = 8,
-  ///[fontWeight] = FontWeight.w700, [color] = SavisColor.neutral500
+  ///[fontWeight] = FontWeight.w700, [color] = MusiumColor.neutral500
   static final TextStyle smallAvatar = const TextStyle(
-    color: SavisColor.neutral500,
+    color: MusiumColor.neutral500,
     fontSize: 8,
     fontWeight: FontWeight.w700,
     fontFamily: 'Roboto-Medium',
   );
 }
 
-extension SavisFontWeight on TextStyle {
+extension MusiumFontWeight on TextStyle {
   ///[fontWeight] = 100
   TextStyle get w100 => copyWith(fontWeight: FontWeight.w100);
 
@@ -265,102 +265,94 @@ extension SavisFontWeight on TextStyle {
   TextStyle get w900 => copyWith(fontWeight: FontWeight.w900);
 }
 
-extension SavisFontColorNeutral on TextStyle {
+extension MusiumFontColorNeutral on TextStyle {
   ///[color] = neutral000
-  // TextStyle get neutral000 => copyWith(color: SavisColor.neutral000);
+  // TextStyle get neutral000 => copyWith(color: MusiumColor.neutral000);
 
   ///[color] = neutral100
-  TextStyle get neutral100 => copyWith(color: SavisColor.neutral100);
+  TextStyle get neutral100 => copyWith(color: MusiumColor.neutral100);
 
   ///[color] = neutral200
-  TextStyle get neutral200 => copyWith(color: SavisColor.neutral200);
+  TextStyle get neutral200 => copyWith(color: MusiumColor.neutral200);
 
   ///[color] = neutral300
-  TextStyle get neutral300 => copyWith(color: SavisColor.neutral300);
+  TextStyle get neutral300 => copyWith(color: MusiumColor.neutral300);
 
   ///[color] = neutral400
-  TextStyle get neutral400 => copyWith(color: SavisColor.neutral400);
+  TextStyle get neutral400 => copyWith(color: MusiumColor.neutral400);
 
   ///[color] = neutral500
-  TextStyle get neutral500 => copyWith(color: SavisColor.neutral500);
+  TextStyle get neutral500 => copyWith(color: MusiumColor.neutral500);
 
   ///[color] = neutral600
-  TextStyle get neutral600 => copyWith(color: SavisColor.neutral600);
+  TextStyle get neutral600 => copyWith(color: MusiumColor.neutral600);
 
   ///[color] = neutral700
-  TextStyle get neutral700 => copyWith(color: SavisColor.neutral700);
+  TextStyle get neutral700 => copyWith(color: MusiumColor.neutral700);
 
   ///[color] = neutral800
-  TextStyle get neutral800 => copyWith(color: SavisColor.neutral800);
+  TextStyle get neutral800 => copyWith(color: MusiumColor.neutral800);
 
   ///[color] = neutral900
-  TextStyle get neutral900 => copyWith(color: SavisColor.neutral900);
+  TextStyle get neutral900 => copyWith(color: MusiumColor.neutral900);
 }
 
-extension SavisFontColorPrimary on TextStyle {
-  ///[color] = primary50
-  TextStyle get primary50 => copyWith(color: SavisColor.primary50);
+extension MusiumFontColorPrimary on TextStyle {
 
-  ///[color] = primary75
-  TextStyle get primary75 => copyWith(color: SavisColor.primary75);
-
-  ///[color] = primary000
-  // TextStyle get primary000 => copyWith(color: SavisColor.primary000);
-
-  ///[color] = primary100
-  TextStyle get primary100 => copyWith(color: SavisColor.primary100);
+  ///[color] = primary1
+  TextStyle get primary1 => copyWith(color: MusiumColor.primary1);
 
   ///[color] = primary200
-  TextStyle get primary200 => copyWith(color: SavisColor.primary200);
+  TextStyle get primary2 => copyWith(color: MusiumColor.primary2);
 
   ///[color] = primary300
-  TextStyle get primary300 => copyWith(color: SavisColor.primary300);
+  TextStyle get primary3 => copyWith(color: MusiumColor.primary3);
 
   ///[color] = primary400
-  TextStyle get primary400 => copyWith(color: SavisColor.primary400);
+  TextStyle get primary4 => copyWith(color: MusiumColor.primary4);
 
   ///[color] = primary500
-  TextStyle get primary500 => copyWith(color: SavisColor.primary500);
+  TextStyle get primary5 => copyWith(color: MusiumColor.primary5);
 
   ///[color] = primary600
-  // TextStyle get primary600 => copyWith(color: SavisColor.primary600);
+  // TextStyle get primary600 => copyWith(color: MusiumColor.primary600);
 
   ///[color] = primary700
-  // TextStyle get primary700 => copyWith(color: SavisColor.primary700);
+  // TextStyle get primary700 => copyWith(color: MusiumColor.primary700);
 }
 
-extension SavisFontColorError on TextStyle {
+extension MusiumFontColorError on TextStyle {
   ///[color] = error100
-  TextStyle get error100 => copyWith(color: SavisColor.error100);
+  TextStyle get error100 => copyWith(color: MusiumColor.error100);
 
   ///[color] = error200
-  // TextStyle get error200 => copyWith(color: SavisColor.error200);
+  // TextStyle get error200 => copyWith(color: MusiumColor.error200);
 }
 
-extension SavisFontColorSuccess on TextStyle {
+extension MusiumFontColorSuccess on TextStyle {
   ///[success100] = success100
-  TextStyle get success100 => copyWith(color: SavisColor.success100);
+  TextStyle get success100 => copyWith(color: MusiumColor.success100);
 
   ///[success400] = success400
-  // TextStyle get success400 => copyWith(color: SavisColor.success400);
+  // TextStyle get success400 => copyWith(color: MusiumColor.success400);
 }
 
-extension SavisFontColorWarning on TextStyle {
+extension MusiumFontColorWarning on TextStyle {
   ///[warning300] = warning300
-  TextStyle get warning300 => copyWith(color: SavisColor.warning300);
+  TextStyle get warning300 => copyWith(color: MusiumColor.warning300);
 
   ///[warning300] = warning400
-  // TextStyle get warning400 => copyWith(color: SavisColor.warning400);
+  // TextStyle get warning400 => copyWith(color: MusiumColor.warning400);
 }
 
-extension SavisFontColorNone on TextStyle {
+extension MusiumFontColorNone on TextStyle {
   ///[color] = card
   TextStyle get black => copyWith(color: Colors.black);
   ///[white] = white
-  TextStyle get white => copyWith(color: SavisColor.white);
+  TextStyle get white => copyWith(color: MusiumColor.white);
   ///[textPrimary] = textPrimary
-  TextStyle get textPrimary => copyWith(color: SavisColor.textPrimary);
+  TextStyle get textPrimary => copyWith(color: MusiumColor.textPrimary);
   ///[textSecondary] = textSecondary
-  TextStyle get textSecondary => copyWith(color: SavisColor.textSecondary);
+  TextStyle get textSecondary => copyWith(color: MusiumColor.textSecondary);
 }
 

@@ -61,13 +61,13 @@ class CommonDialogBody extends StatelessWidget {
               children: [
                 Text(
                   title ?? 'Thông báo',
-                  style: SavisStyle.bodySemiBold.textPrimary,
+                  style: MusiumStyle.bodySemiBold.textPrimary,
                 ),
                 const SizedBox(height: 10),
                 Text(
                   content,
                   textAlign: TextAlign.center,
-                  style: SavisStyle.bodyRegular.textSecondary,
+                  style: MusiumStyle.bodyRegular.textSecondary,
                 ),
               ],
             ),

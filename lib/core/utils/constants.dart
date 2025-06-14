@@ -28,7 +28,7 @@ class LocalStorageKey {
 
 mixin Constants {
   // TODO: set for debug
-  // static const baseUrl = 'https://sandbox-apim.savis.vn/rss/1.0';
+  // static const baseUrl = 'https://sandbox-apim.vn/rss/1.0';
   // TODO: set for release
   static const baseUrl = 'https://uat.api-m.digital-id.vn/rss/1.0';
   static const String hostToHost = 'https://uat.api-m.digital-id.vn/token';

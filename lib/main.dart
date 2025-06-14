@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:musium/core/common_layouts/custom_loading_widget.dart';
+import 'package:musium/core/routes/app_routes.dart';
 import 'package:musium/core/routes/app_screens.dart';
 import 'package:musium/features/app_controller.dart';
 
@@ -14,7 +14,7 @@ Future<void> main() async {
   runApp(const MyApp());
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
   static AppController get appController {
     try {
@@ -23,6 +23,18 @@ class MyApp extends StatelessWidget {
       return Get.put(AppController());
     }
   }
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    FlutterNativeSplash.remove();
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
@@ -38,7 +50,7 @@ class MyApp extends StatelessWidget {
       defaultTransition: Transition.native,
       transitionDuration: const Duration(milliseconds: 100),
       getPages: AppScreens.pages,
-      initialRoute: ,
+      initialRoute: AppRoutes.onboarding_screen,
     );
   }
 }

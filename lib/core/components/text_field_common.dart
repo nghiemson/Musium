@@ -109,7 +109,7 @@ class _TextFieldCommonState extends State<TextFieldCommon> {
           ),
           decoration: BoxDecoration(
             color: widget.fillColor,
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(12),
             border: _renderBorder(isActiveRequired.value),
           ),
           child: TextField(
@@ -145,9 +145,7 @@ class _TextFieldCommonState extends State<TextFieldCommon> {
               isCollapsed: widget.isCollapsed,
               prefixIcon: widget.prefixIcon != null
                   ? Container(
-                padding: const EdgeInsets.fromLTRB(16, 0, 8, 0),
-                height: 24,
-                width: 24,
+                padding: const EdgeInsets.fromLTRB(16, 0, 20, 0),
                 child: widget.prefixIcon,
               )
                   : null,
@@ -208,13 +206,13 @@ class _TextFieldCommonState extends State<TextFieldCommon> {
     if (widget.isRequired &&
         isActiveRequired &&
         ((widget.controller ?? _textCTL)?.text ?? '').isEmpty) {
-      return Border.all(color: Colors.red);
+      return Border.all(color: Colors.red, width: 0.2);
     }
 
     return Border.all(
       color: (widget.focusNode ?? _focusNode)?.hasFocus == true
           ? widget.focusColor
-          : widget.borderColor,
+          : widget.borderColor, width: 0.2
     );
   }
 

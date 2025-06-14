@@ -1,0 +1,19 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <g filter="url(#filter0_d_182_1473)">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="#00C2CB" stroke="#00C2CB" shape-rendering="crispEdges"/>
+    </g>
+    <defs>
+        <filter id="filter0_d_182_1473" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+            <feMorphology radius="1" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_182_1473"/>
+            <feOffset/>
+            <feGaussianBlur stdDeviation="1"/>
+            <feComposite in2="hardAlpha" operator="out"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.760784 0 0 0 0 0.796078 0 0 0 1 0"/>
+            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_182_1473"/>
+            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_182_1473" result="shape"/>
+        </filter>
+    </defs>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M16.9516 7.96412C17.1555 8.12171 17.1931 8.41479 17.0355 8.61873L11.2431 16.1148C11.1513 16.2336 10.9794 16.2532 10.8632 16.1581L7.03738 13.0279C6.83791 12.8647 6.80851 12.5707 6.97171 12.3712C7.13492 12.1717 7.42893 12.1423 7.6284 12.3055L10.7115 14.8281C10.8277 14.9232 10.9995 14.9036 11.0913 14.7847L16.297 8.04805C16.4545 7.84411 16.7476 7.80653 16.9516 7.96412Z" fill="white"/>
+</svg>

@@ -52,9 +52,9 @@ class AppBarCustom extends StatelessWidget implements PreferredSizeWidget {
                         onTap: onBack ?? backDefault,
                         child: Container(
                           width: searchBoxEnable ? 48 : 70,
-                          padding: const EdgeInsets.fromLTRB(12, 12, 0, 12),
+                          padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),
                           alignment: Alignment.centerLeft,
-                          child: const Icon(Icons.arrow_back),
+                          child: const Icon(Icons.arrow_back_outlined, color: Colors.white, size: 36,),
                         ),
                       ),
                     Expanded(
@@ -71,7 +71,6 @@ class AppBarCustom extends StatelessWidget implements PreferredSizeWidget {
                 ),
               ),
             ),
-            const HorizontalDivider(),
           ],
         ),
       ),

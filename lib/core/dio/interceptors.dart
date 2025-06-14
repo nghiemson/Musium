@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:jwt_decoder/jwt_decoder.dart';
 import 'package:musium/core/database/local_storage.dart';
 import 'package:musium/core/dio/common_model/api_response.dart';
 import 'package:musium/core/dio/common_model/login_model.dart';
@@ -10,12 +9,12 @@ import 'package:musium/core/services/storage_service.dart';
 import 'package:musium/core/utils/constants.dart';
 
 
-class SavisInterceptors extends InterceptorsWrapper {
+class MusiumInterceptors extends InterceptorsWrapper {
   // ignore: unused_field
   final LocalStorageImpl _localStorage;
   final StorageService _secureStorage = StorageService();
 
-  SavisInterceptors(this._localStorage);
+  MusiumInterceptors(this._localStorage);
 
   @override
   Future<RequestOptions> onRequest(

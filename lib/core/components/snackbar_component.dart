@@ -20,7 +20,7 @@ class _SnackBarCommon extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),
       child: Container(
-        color: SavisColor.black.withOpacity(0.75),
+        color: MusiumColor.black.withOpacity(0.75),
         padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
         child: Row(
           children: [
@@ -32,7 +32,7 @@ class _SnackBarCommon extends StatelessWidget {
             Expanded(
               child: Text(
                 content,
-                style: SavisStyle.bodyRegular.white.oneLine,
+                style: MusiumStyle.bodyRegular.white.oneLine,
               ),
             ),
             mainButton ?? const SizedBox.shrink(),

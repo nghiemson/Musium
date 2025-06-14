@@ -10,8 +10,14 @@
 import 'package:flutter/painting.dart';
 import 'package:flutter/material.dart';
 
-class SavisColor {
-  SavisColor._();
+class MusiumColor {
+  MusiumColor._();
+
+  /// Color: #121111
+  static const Color background1 = Color(0xFF121111);
+
+  /// Color: #1E1E1E
+  static const Color background2 = Color(0xFF1E1E1E);
 
   /// Color: #000000
   static const Color black = Color(0xFF000000);
@@ -52,26 +58,20 @@ class SavisColor {
   /// Color: #121417
   static const Color neutral900 = Color(0xFF121417);
 
-  /// Color: #68B4F0
-  static const Color primary100 = Color(0xFF68B4F0);
+  /// Color: #1DB1B7
+  static const Color primary1 = Color(0xFF1DB1B7);
 
-  /// Color: #2893E8
-  static const Color primary200 = Color(0xFF2893E8);
+  /// Color: #44D7DD
+  static const Color primary2 = Color(0xFF44D7DD);
 
-  /// Color: #146CB9
-  static const Color primary300 = Color(0xFF146CB9);
+  /// Color: #00C2CB
+  static const Color primary3 = Color(0xFF00C2CB);
 
-  /// Color: #045096
-  static const Color primary400 = Color(0xFF045096);
+  /// Color: #A6F3FF
+  static const Color primary4 = Color(0xFFA6F3FF);
 
-  /// Color: #E7F3FD
-  static const Color primary50 = Color(0xFFE7F3FD);
-
-  /// Color: #003E77
-  static const Color primary500 = Color(0xFF003E77);
-
-  /// Color: #C6E2F9
-  static const Color primary75 = Color(0xFFC6E2F9);
+  /// Color: #446266
+  static const Color primary5 = Color(0xFF446266);
 
   /// Color: #E7FBE8
   static const Color success100 = Color(0xFFE7FBE8);
@@ -79,17 +79,11 @@ class SavisColor {
   /// Color: #52C41A
   static const Color success300 = Color(0xFF52C41A);
 
-  /// Color: #FCFDFE
-  static const Color textLight = Color(0xFFFCFDFE);
-
-  /// Color: #212839
-  static const Color textPrimary = Color(0xFF212839);
+  /// Color: #8A9A9D
+  static const Color textPrimary = Color(0xFF8A9A9D);
 
   /// Color: #545E75
   static const Color textSecondary = Color(0xFF545E75);
-
-  /// Color: #8A95AB
-  static const Color textTertiary = Color(0xFF8A95AB);
 
   /// Color: #FFF2E6
   static const Color warning100 = Color(0xFFFFF2E6);
@@ -97,6 +91,6 @@ class SavisColor {
   /// Color: #F28611
   static const Color warning300 = Color(0xFFF28611);
 
-  /// Color: #FFFFFF
+  /// Color: #ffffff
   static const Color white = Color(0xFFFFFFFF);
 }

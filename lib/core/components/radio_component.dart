@@ -38,7 +38,7 @@ class RadioComponent extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(8),
           color:
-          selected ? (bgColor ?? SavisColor.primary50) : SavisColor.neutral100,
+          selected ? (bgColor ?? MusiumColor.primary5) : MusiumColor.neutral100,
         ),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (hasPrefix)
@@ -54,7 +54,7 @@ class RadioComponent extends StatelessWidget {
           Expanded(
             child: Text(
               name,
-              style: SavisStyle.paragraphRegular.small.neutral800.copyWith(
+              style: MusiumStyle.paragraphRegular.small.neutral800.copyWith(
                 overflow: TextOverflow.ellipsis,
               ),
             ).commonTextHeight(),
@@ -93,7 +93,7 @@ class RadioIcon extends StatelessWidget {
               ? Assets.iconsRadioSelected.path
               : Assets.iconsRadioDefault.path,
           colorFilter:
-          (selected ? SavisColor.primary300 : SavisColor.neutral500).svgColor,
+          (selected ? MusiumColor.primary3 : MusiumColor.neutral500).svgColor,
         ),
       ),
     );

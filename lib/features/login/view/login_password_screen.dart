@@ -38,6 +38,7 @@ class LoginWithPasswordScreen extends GetView<LoginController> {
               fillColor: MusiumColor.background2,
               style: MusiumStyle.bodyRegular.white,
               borderColor: Colors.white,
+              textInputAction: TextInputAction.next,
             ),
             const SizedBox(height: 20),
             Obx(
@@ -58,6 +59,7 @@ class LoginWithPasswordScreen extends GetView<LoginController> {
                   ),
                 ),
                 obscureText: controller.obscureText.value,
+                textInputAction: TextInputAction.done,
               ),
             ),
             const SizedBox(height: 20),

@@ -39,6 +39,13 @@ class Assets {
   /// File path: assets/icons/hide.svg
   static const SvgGenImage iconsHide = SvgGenImage('assets/icons/hide.svg');
 
+  /// File path: assets/icons/home.svg
+  static const SvgGenImage iconsHome = SvgGenImage('assets/icons/home.svg');
+
+  /// File path: assets/icons/library.svg
+  static const SvgGenImage iconsLibrary =
+      SvgGenImage('assets/icons/library.svg');
+
   /// File path: assets/icons/password.svg
   static const SvgGenImage iconsPassword =
       SvgGenImage('assets/icons/password.svg');
@@ -50,6 +57,9 @@ class Assets {
   /// File path: assets/icons/radio_selected.svg
   static const SvgGenImage iconsRadioSelected =
       SvgGenImage('assets/icons/radio_selected.svg');
+
+  /// File path: assets/icons/search.svg
+  static const SvgGenImage iconsSearch = SvgGenImage('assets/icons/search.svg');
 
   /// File path: assets/icons/show.svg
   static const SvgGenImage iconsShow = SvgGenImage('assets/icons/show.svg');
@@ -71,9 +81,12 @@ class Assets {
         iconsFacebook,
         iconsGoogle,
         iconsHide,
+        iconsHome,
+        iconsLibrary,
         iconsPassword,
         iconsRadioDefault,
         iconsRadioSelected,
+        iconsSearch,
         iconsShow,
         imagesLauncherIcon,
         imagesOnboardingBackground

@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:musium/core/routes/app_routes.dart';
 
 class LoginController extends GetxController {
   TextEditingController emailController = TextEditingController();
@@ -15,5 +16,7 @@ class LoginController extends GetxController {
     obscureText.value = !obscureText.value;
   }
 
-  Future<void> login() async {}
+  Future<void> login() async {
+    await Get.toNamed(AppRoutes.home_page);
+  }
 }

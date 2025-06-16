@@ -19,6 +19,7 @@ class LoginWithSNSScreen extends GetView<LoginController> {
       hBodyPadding: 24,
       vBodyPadding: 24,
       bgColor: MusiumColor.background1,
+      enableBackButton: false,
       body: SingleChildScrollView(
         child: Column(
           children: [

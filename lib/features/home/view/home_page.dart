@@ -12,6 +12,7 @@ class HomePage extends GetView<HomeController> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: MusiumColor.background1,
         body: Obx(
           () => IndexedStack(
             index: controller.currentIndex,

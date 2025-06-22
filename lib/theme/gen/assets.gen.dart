@@ -18,6 +18,9 @@ class Assets {
   /// File path: assets/icons/apple.svg
   static const SvgGenImage iconsApple = SvgGenImage('assets/icons/apple.svg');
 
+  /// File path: assets/icons/bell.svg
+  static const SvgGenImage iconsBell = SvgGenImage('assets/icons/bell.svg');
+
   /// File path: assets/icons/checkbox.svg
   static const SvgGenImage iconsCheckbox =
       SvgGenImage('assets/icons/checkbox.svg');
@@ -61,8 +64,25 @@ class Assets {
   /// File path: assets/icons/search.svg
   static const SvgGenImage iconsSearch = SvgGenImage('assets/icons/search.svg');
 
+  /// File path: assets/icons/search2.svg
+  static const SvgGenImage iconsSearch2 =
+      SvgGenImage('assets/icons/search2.svg');
+
+  /// File path: assets/icons/settings.svg
+  static const SvgGenImage iconsSettings =
+      SvgGenImage('assets/icons/settings.svg');
+
   /// File path: assets/icons/show.svg
   static const SvgGenImage iconsShow = SvgGenImage('assets/icons/show.svg');
+
+  /// File path: assets/icons/sort.svg
+  static const SvgGenImage iconsSort = SvgGenImage('assets/icons/sort.svg');
+
+  /// File path: assets/icons/stats.svg
+  static const SvgGenImage iconsStats = SvgGenImage('assets/icons/stats.svg');
+
+  /// File path: assets/icons/user.svg
+  static const SvgGenImage iconsUser = SvgGenImage('assets/icons/user.svg');
 
   /// File path: assets/images/launcher_icon.png
   static const AssetGenImage imagesLauncherIcon =
@@ -75,6 +95,7 @@ class Assets {
   /// List of all assets
   static List<dynamic> get values => [
         iconsApple,
+        iconsBell,
         iconsCheckbox,
         iconsCheckboxSelected,
         iconsEmail,
@@ -87,7 +108,12 @@ class Assets {
         iconsRadioDefault,
         iconsRadioSelected,
         iconsSearch,
+        iconsSearch2,
+        iconsSettings,
         iconsShow,
+        iconsSort,
+        iconsStats,
+        iconsUser,
         imagesLauncherIcon,
         imagesOnboardingBackground
       ];

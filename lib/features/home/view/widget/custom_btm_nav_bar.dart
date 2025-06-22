@@ -22,12 +22,12 @@ class CustomBtmNavBar extends StatelessWidget {
       selectedIndex: currentIndex,
       elevation: 0,
       indicatorColor: Colors.transparent,
-      backgroundColor: MusiumColor.background1,
+      backgroundColor: Colors.transparent,
       onDestinationSelected: onTap.call,
       labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       destinations: [
         _buildBottomNavItem(Assets.iconsHome.path, 0, 'Home'),
-        _buildBottomNavItem(Assets.iconsSearch.path, 1, 'Search'),
+        _buildBottomNavItem(Assets.iconsSearch.path, 1, 'Explore'),
         _buildBottomNavItem(Assets.iconsLibrary.path, 2, 'Library'),
       ],
     );

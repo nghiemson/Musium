@@ -82,7 +82,7 @@ class CommonDialogBody extends StatelessWidget {
             else
               PrimaryButton(
                 label: textFirst ?? 'Đóng',
-                onPressed: onTap1 ?? Get.back<dynamic>,
+                onPressed: onTap1 ?? Get.closeDialog<dynamic>,
               ),
           ],
         ),
@@ -113,7 +113,7 @@ class DualButton extends StatelessWidget {
           child: SecondaryButton(
             label: label1,
             onPressed: () async {
-              Get.back<dynamic>();
+              Get.closeDialog<dynamic>();
               onTap1?.call();
             },
             labelStyle: const TextStyle(),
@@ -127,7 +127,7 @@ class DualButton extends StatelessWidget {
           child: PrimaryButton(
             label: label2,
             onPressed: () async {
-              Get.back<dynamic>();
+              Get.closeDialog<dynamic>();
               onTap2?.call();
             },
             bgColor: Colors.blue,

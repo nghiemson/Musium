@@ -40,6 +40,8 @@ class TextFieldCommon extends StatefulWidget {
     this.hasClearText = false,
     this.onClearText,
     this.cursorHeight,
+    this.borderRadius,
+    this.labelText,
   }) : super(key: key);
 
   final String? label;
@@ -76,6 +78,8 @@ class TextFieldCommon extends StatefulWidget {
   final TextInputAction? textInputAction;
   final EdgeInsetsGeometry? contentPadding;
   final List<TextInputFormatter>? inputFormatters;
+  final double? borderRadius;
+  final String? labelText;
 
   @override
   State<TextFieldCommon> createState() => _TextFieldCommonState();
@@ -109,7 +113,7 @@ class _TextFieldCommonState extends State<TextFieldCommon> {
           ),
           decoration: BoxDecoration(
             color: widget.fillColor,
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(widget.borderRadius ?? 12),
             border: _renderBorder(isActiveRequired.value),
           ),
           child: TextField(
@@ -128,7 +132,7 @@ class _TextFieldCommonState extends State<TextFieldCommon> {
             inputFormatters: widget.inputFormatters,
             textInputAction: widget.textInputAction,
             decoration: InputDecoration(
-              label: RichText(
+              label: widget.labelText == null ? RichText(
                 text: TextSpan(
                   text: _getLabel(),
                   style: widget.labelStyle ??
@@ -141,7 +145,7 @@ class _TextFieldCommonState extends State<TextFieldCommon> {
                       ),
                   ],
                 ),
-              ),
+              ) : null,
               isCollapsed: widget.isCollapsed,
               prefixIcon: widget.prefixIcon != null
                   ? Container(
@@ -160,6 +164,7 @@ class _TextFieldCommonState extends State<TextFieldCommon> {
               widget.hintStyle ?? const TextStyle(),
               border: InputBorder.none,
               isDense: true,
+              labelText: widget.label == null ? widget.labelText : null
             ),
             autofocus: widget.autofocus,
             cursorColor: widget.cursorColor ?? Colors.blueGrey,

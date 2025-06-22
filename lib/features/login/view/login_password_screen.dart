@@ -5,6 +5,7 @@ import 'package:musium/core/common_layouts/common_scaffold.dart';
 import 'package:musium/core/components/custom_gesture_detector.dart';
 import 'package:musium/core/components/primary_button.dart';
 import 'package:musium/core/components/text_field_common.dart';
+import 'package:musium/core/routes/app_routes.dart';
 import 'package:musium/features/login/controller/login_controller.dart';
 import 'package:musium/theme/app_text_style.dart';
 import 'package:musium/theme/gen/assets.gen.dart';
@@ -16,13 +17,13 @@ class LoginWithPasswordScreen extends GetView<LoginController> {
     return CommonScaffold(
       hBodyPadding: 24,
       vBodyPadding: 24,
-      bgColor: MusiumColor.background1,
+      bgColor: MusiumColor.black,
       body: SingleChildScrollView(
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Image.asset(Assets.imagesLauncherIcon.path),
+              child: Image.asset(Assets.imagesLauncherIcon.path, width: 150),
             ),
             const SizedBox(height: 20),
             Text(
@@ -138,9 +139,12 @@ class LoginWithPasswordScreen extends GetView<LoginController> {
                   "Don't have an account? ",
                   style: MusiumStyle.smallRegular.white,
                 ),
-                Text(
-                  'Sign up',
-                  style: MusiumStyle.smallSemiBold.primary3,
+                InkWell(
+                  onTap: () => Get.toNamed<dynamic>(AppRoutes.signup_screen),
+                  child: Text(
+                    'Sign up',
+                    style: MusiumStyle.smallSemiBold.primary3,
+                  ),
                 ),
               ],
             ),

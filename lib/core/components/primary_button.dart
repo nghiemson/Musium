@@ -36,15 +36,6 @@ class PrimaryButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 56,
-      decoration: BoxDecoration(
-          boxShadow: [
-            BoxShadow(
-              color: MusiumColor.primary3.withAlpha(100),
-              spreadRadius: 0.1,
-              blurRadius: 25,
-            )
-          ]
-      ),
       child: TextButton(
         style: ButtonStyle(
           elevation: WidgetStateProperty.all(0),

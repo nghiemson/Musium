@@ -18,14 +18,14 @@ class LoginWithSNSScreen extends GetView<LoginController> {
     return CommonScaffold(
       hBodyPadding: 24,
       vBodyPadding: 24,
-      bgColor: MusiumColor.background1,
+      bgColor: MusiumColor.black,
       enableBackButton: false,
       body: SingleChildScrollView(
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
-              child: Image.asset(Assets.imagesLauncherIcon.path),
+              child: Image.asset(Assets.imagesLauncherIcon.path, width: 150),
             ),
             const SizedBox(height: 20),
             Text(
@@ -69,7 +69,7 @@ class LoginWithSNSScreen extends GetView<LoginController> {
                   TextSpan(
                     text: 'Sign up',
                     style: MusiumStyle.bodyBold.primary3,
-                    recognizer: TapGestureRecognizer()..onTap = () {},
+                    recognizer: TapGestureRecognizer()..onTap = () => Get.toNamed<dynamic>(AppRoutes.signup_screen),
                   ),
                 ]))
           ],

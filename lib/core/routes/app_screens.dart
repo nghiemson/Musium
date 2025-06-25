@@ -5,9 +5,10 @@ import 'package:musium/features/explore/view/explore_page.dart';
 import 'package:musium/features/home/binding/home_binding.dart';
 import 'package:musium/features/home/view/home_page.dart';
 import 'package:musium/features/home/view/home_screen.dart';
+import 'package:musium/features/library/binding/library_binding.dart';
+import 'package:musium/features/library/view/library_page.dart';
 import 'package:musium/features/login/binding/login_binding.dart';
 import 'package:musium/features/login/view/login_password_screen.dart';
-import 'package:musium/features/login/view/login_sns_screen.dart';
 import 'package:musium/features/login/view/signup_screen.dart';
 import 'package:musium/features/onboarding/binding/onboarding_binding.dart';
 import 'package:musium/features/onboarding/view/onboarding_screen.dart';
@@ -17,12 +18,7 @@ class AppScreens {
 
   static final pages = [
     GetPage<dynamic>(
-      name: AppRoutes.login_sns_screen,
-      page: LoginWithSNSScreen.new,
-      binding: LoginBinding(),
-    ),
-    GetPage<dynamic>(
-      name: AppRoutes.login_password_screen,
+      name: AppRoutes.login_screen,
       page: LoginWithPasswordScreen.new,
       binding: LoginBinding(),
     ),
@@ -50,6 +46,11 @@ class AppScreens {
       name: AppRoutes.home_screen,
       page: HomeScreen.new,
       binding: HomeBinding(),
+    ),
+    GetPage<dynamic>(
+      name: AppRoutes.library_page,
+      page: LibraryPage.new,
+      binding: LibraryBinding(),
     ),
   ];
 }

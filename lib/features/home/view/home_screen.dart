@@ -9,6 +9,8 @@ import 'package:musium/theme/gen/assets.gen.dart';
 import 'package:musium/theme/gen/colors.gen.dart';
 
 class HomeScreen extends GetView<HomeController> {
+  const HomeScreen({Key? key}) : super(key: key);
+
   @override
   Widget build(BuildContext context) {
     return ListView(

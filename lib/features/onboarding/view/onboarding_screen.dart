@@ -91,7 +91,7 @@ class OnboardingScreen extends GetView<OnboardingController> {
                   ),
                   PrimaryButton(
                     label: 'Get Started',
-                    onPressed:() => Get.offNamed<dynamic>(AppRoutes.login_sns_screen),
+                    onPressed:() => Get.offNamed<dynamic>(AppRoutes.login_screen),
                     bgColor: MusiumColor.primary3,
                   )
                 ],

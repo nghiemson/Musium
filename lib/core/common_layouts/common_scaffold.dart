@@ -3,12 +3,10 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get.dart';
 import 'package:musium/core/components/app_bar_components.dart';
 import 'package:musium/core/components/custom_gesture_detector.dart';
-import 'package:musium/core/extensions/type_extensions.dart';
 import 'package:musium/core/extensions/typedef.dart';
 import 'package:musium/features/app_controller.dart';
 
 class CommonScaffold extends StatelessWidget {
-  final AppBarOptions appBar;
   final Widget body;
   final String appBarTitle;
   final String? subAppBarTitle;
@@ -31,7 +29,6 @@ class CommonScaffold extends StatelessWidget {
     this.hBodyPadding = 20,
     this.searchBoxEnable = false,
     this.enableBackButton = true,
-    this.appBar = AppBarOptions.appBarWithTitle,
     this.onBack,
     this.onSearchBoxType,
     this.onSearchComplete,

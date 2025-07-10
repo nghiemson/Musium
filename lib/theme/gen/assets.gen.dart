@@ -15,8 +15,14 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class Assets {
   const Assets._();
 
+  /// File path: assets/icons/album.svg
+  static const SvgGenImage iconsAlbum = SvgGenImage('assets/icons/album.svg');
+
   /// File path: assets/icons/apple.svg
   static const SvgGenImage iconsApple = SvgGenImage('assets/icons/apple.svg');
+
+  /// File path: assets/icons/artist.svg
+  static const SvgGenImage iconsArtist = SvgGenImage('assets/icons/artist.svg');
 
   /// File path: assets/icons/bell.svg
   static const SvgGenImage iconsBell = SvgGenImage('assets/icons/bell.svg');
@@ -53,6 +59,13 @@ class Assets {
   static const SvgGenImage iconsPassword =
       SvgGenImage('assets/icons/password.svg');
 
+  /// File path: assets/icons/playlist.svg
+  static const SvgGenImage iconsPlaylist =
+      SvgGenImage('assets/icons/playlist.svg');
+
+  /// File path: assets/icons/queue.svg
+  static const SvgGenImage iconsQueue = SvgGenImage('assets/icons/queue.svg');
+
   /// File path: assets/icons/radio_default.svg
   static const SvgGenImage iconsRadioDefault =
       SvgGenImage('assets/icons/radio_default.svg');
@@ -75,6 +88,9 @@ class Assets {
   /// File path: assets/icons/show.svg
   static const SvgGenImage iconsShow = SvgGenImage('assets/icons/show.svg');
 
+  /// File path: assets/icons/sleep.svg
+  static const SvgGenImage iconsSleep = SvgGenImage('assets/icons/sleep.svg');
+
   /// File path: assets/icons/sort.svg
   static const SvgGenImage iconsSort = SvgGenImage('assets/icons/sort.svg');
 
@@ -94,7 +110,9 @@ class Assets {
 
   /// List of all assets
   static List<dynamic> get values => [
+        iconsAlbum,
         iconsApple,
+        iconsArtist,
         iconsBell,
         iconsCheckbox,
         iconsCheckboxSelected,
@@ -105,12 +123,15 @@ class Assets {
         iconsHome,
         iconsLibrary,
         iconsPassword,
+        iconsPlaylist,
+        iconsQueue,
         iconsRadioDefault,
         iconsRadioSelected,
         iconsSearch,
         iconsSearch2,
         iconsSettings,
         iconsShow,
+        iconsSleep,
         iconsSort,
         iconsStats,
         iconsUser,

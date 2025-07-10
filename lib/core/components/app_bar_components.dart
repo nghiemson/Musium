@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:musium/core/components/custom_gesture_detector.dart';
-import 'package:musium/core/components/horizontal_divider.dart';
 import 'package:musium/core/components/text_field_common.dart';
 import 'package:musium/core/extensions/typedef.dart';
+import 'package:musium/theme/app_text_style.dart';
 
 class AppBarCustom extends StatelessWidget implements PreferredSizeWidget {
   const AppBarCustom({
@@ -54,7 +54,7 @@ class AppBarCustom extends StatelessWidget implements PreferredSizeWidget {
                           width: searchBoxEnable ? 48 : 70,
                           padding: const EdgeInsets.fromLTRB(0, 12, 0, 12),
                           alignment: Alignment.centerLeft,
-                          child: const Icon(Icons.arrow_back_outlined, color: Colors.white, size: 36,),
+                          child: const Icon(Icons.arrow_back_outlined, color: Colors.white, size: 30,),
                         ),
                       ),
                     Expanded(
@@ -109,7 +109,7 @@ class AppBarCustom extends StatelessWidget implements PreferredSizeWidget {
           Text(
             appBarTitle.toUpperCase(),
             overflow: TextOverflow.ellipsis,
-            style: const TextStyle(),
+            style: MusiumStyle.smallSemiBold.white,
           ),
           if (subAppBarTitle != null)
             Text(

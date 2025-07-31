@@ -41,7 +41,7 @@ class ExplorePage extends GetView<ExploreController> {
             controller: controller.searchController,
             hintStyle: MusiumStyle.bodyRegular.textPrimary,
             style: MusiumStyle.bodyRegular.textPrimary,
-            contentPadding: const EdgeInsets.symmetric(vertical: 4),
+            contentPadding: const EdgeInsets.symmetric(vertical: 10),
             prefixIcon: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: SvgPicture.asset(Assets.iconsSearch2.path),

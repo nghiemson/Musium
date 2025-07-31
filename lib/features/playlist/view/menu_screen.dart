@@ -3,12 +3,12 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:musium/core/components/custom_gesture_detector.dart';
 import 'package:musium/core/extensions/typedef.dart';
-import 'package:musium/features/song/controller/song_controller.dart';
+import 'package:musium/features/playlist/controller/playlist_controller.dart';
 import 'package:musium/theme/app_text_style.dart';
 import 'package:musium/theme/gen/assets.gen.dart';
 import 'package:musium/theme/gen/colors.gen.dart';
 
-class MenuScreen extends GetView<SongController> {
+class MenuScreen extends GetView<PlaylistController> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -29,7 +29,7 @@ class MenuScreen extends GetView<SongController> {
                 ),
                 const Spacer(),
                 IconButton(
-                  onPressed: () {},
+                  onPressed: controller.goToAddToPlayList,
                   icon: const Icon(
                     Icons.add,
                     color: MusiumColor.white,
@@ -53,9 +53,9 @@ class MenuScreen extends GetView<SongController> {
                 style: MusiumStyle.bodyBold.textPrimary,
               ),
               const SizedBox(height: 24),
-              buildMenuItem(iconName: Assets.iconsPlaylist.path),
+              buildMenuItem(iconName: Assets.iconsPlaylist.path, onTap: controller.goToAddToPlayList),
               buildMenuItem(
-                  iconName: Assets.iconsQueue.path, label: 'Add to queue'),
+                  iconName: Assets.iconsQueue.path, label: 'Add to queue', onTap: controller.goToQueue),
               buildMenuItem(
                   icon: Icons.remove_circle_outline,
                   label: 'Remove from playlist'),

@@ -107,7 +107,7 @@ class AppBarCustom extends StatelessWidget implements PreferredSizeWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            appBarTitle.toUpperCase(),
+            appBarTitle,
             overflow: TextOverflow.ellipsis,
             style: MusiumStyle.smallSemiBold.white,
           ),
@@ -115,7 +115,7 @@ class AppBarCustom extends StatelessWidget implements PreferredSizeWidget {
             Text(
               subAppBarTitle ?? '',
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(),
+              style: MusiumStyle.xSmallBold.textPrimary,
             ),
         ],
       ),

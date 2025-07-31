@@ -2,12 +2,12 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:musium/core/components/custom_gesture_detector.dart';
-import 'package:musium/features/song/controller/song_controller.dart';
+import 'package:musium/features/playlist/controller/playlist_controller.dart';
 import 'package:musium/theme/app_text_style.dart';
 import 'package:musium/theme/gen/assets.gen.dart';
 import 'package:musium/theme/gen/colors.gen.dart';
 
-class SongScreen extends GetView<SongController> {
+class SongScreen extends GetView<PlaylistController> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
@@ -163,7 +163,7 @@ class SongScreen extends GetView<SongController> {
                         color: Colors.white,
                       )),
                   CustomGestureDetector(
-                      onTap: () {},
+                      onTap: controller.goToAddToPlayList,
                       child: const Icon(
                         Icons.add_sharp,
                         color: Colors.white,

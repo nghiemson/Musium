@@ -1,14 +1,62 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:musium/core/routes/app_routes.dart';
 import 'package:musium/features/explore/view/explore_page.dart';
 import 'package:musium/features/home/view/home_screen.dart';
 import 'package:musium/features/library/view/library_page.dart';
 
-class HomeController extends GetxController {
+class HomeController extends GetxController with GetTickerProviderStateMixin {
 
-  final _currentIndex = 0.obs;
-  int get currentIndex => _currentIndex.value;
   ScrollController scrollController = ScrollController();
+  final _currentPrimaryIndex = 0.obs;
+  int get currentPrimaryIndex => _currentPrimaryIndex.value;
+  late TabController primaryTabController;
+  final _primaryIndex = 0.obs;
+
+  int get primaryIndex => _primaryIndex.value;
+
+  set primaryIndex(int value) {
+    _primaryIndex.value = value;
+  }
+
+  final _currentSecondaryIndex = 0.obs;
+  int get currentSecondaryIndex => _currentSecondaryIndex.value;
+  late TabController secondaryTabController= TabController(length: 4, vsync: this);
+  final _secondaryIndex = 0.obs;
+
+  int get secondaryIndex => _secondaryIndex.value;
+
+  set secondaryIndex(int value) {
+    _secondaryIndex.value = value;
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    primaryTabController = TabController(length: 3, vsync: this);
+    primaryTabController.addListener(() {
+      primaryIndex = primaryTabController.index;
+    });
+
+    secondaryTabController.addListener(() {
+      secondaryIndex = secondaryTabController.index;
+    });
+  }
+
+  @override
+  void onClose() {
+    primaryTabController.dispose();
+    secondaryTabController.dispose();
+    super.onClose();
+  }
+
+  void onPrimaryTabClick(int id) {
+    primaryIndex = id;
+  }
+
+  void onSecondaryTabClick(int id) {
+    primaryIndex = id;
+  }
 
   final List<Widget> page = [
     const HomeScreen(),
@@ -17,6 +65,14 @@ class HomeController extends GetxController {
   ];
 
   void onPageChanged(int index) {
-    _currentIndex.value = index;
+    _currentPrimaryIndex.value = index;
+  }
+
+  void goToStatsScreen() {
+    Get.toNamed<dynamic>(AppRoutes.stats_screen);
+  }
+
+  void goToSettingsScreen() {
+    Get.toNamed<dynamic>(AppRoutes.settings_screen);
   }
 }

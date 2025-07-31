@@ -15,7 +15,7 @@ class HomePage extends GetView<HomeController> {
         backgroundColor: MusiumColor.background1,
         body: Obx(
           () => IndexedStack(
-            index: controller.currentIndex,
+            index: controller.currentPrimaryIndex,
             children: controller.page,
           ),
         ),
@@ -26,7 +26,7 @@ class HomePage extends GetView<HomeController> {
                 : MusiumStyle.xSmallSemiBold.white,
           ),
         ),
-        child: CustomBtmNavBar(currentIndex: controller.currentIndex, onTap: controller.onPageChanged))),
+        child: CustomBtmNavBar(currentIndex: controller.currentPrimaryIndex, onTap: controller.onPageChanged))),
       ),
     );
   }

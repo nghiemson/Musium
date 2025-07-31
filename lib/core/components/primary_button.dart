@@ -19,6 +19,8 @@ class PrimaryButton extends StatelessWidget {
     this.suffixIconColor = Colors.white,
     this.isDisabled = false,
     this.hasBorder = false,
+    this.width,
+    this.height = 56,
   }) : super(key: key);
   final String label;
   final String? prefixIcon;
@@ -31,11 +33,14 @@ class PrimaryButton extends StatelessWidget {
   final Color prefixIconColor;
   final Color suffixIconColor;
   final bool hasBorder;
+  final double? width;
+  final double height;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 56,
+      height: height,
+      width: width,
       child: TextButton(
         style: ButtonStyle(
           elevation: WidgetStateProperty.all(0),
@@ -48,7 +53,7 @@ class PrimaryButton extends StatelessWidget {
           shape: WidgetStateProperty.all<RoundedRectangleBorder>(
             RoundedRectangleBorder(
               side: BorderSide(
-                color: hasBorder ? Colors.yellowAccent : Colors.transparent,
+                color: hasBorder ? Colors.white : Colors.transparent,
               ),
               borderRadius: BorderRadius.circular(50),
             ),

@@ -32,6 +32,7 @@ class MusiumItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(5),
                   color: MusiumColor.white,
                 ),
+                child: Image.network('https://picsum.photos/250?image=9'),
               ),
             ),
             const SizedBox(width: 16),

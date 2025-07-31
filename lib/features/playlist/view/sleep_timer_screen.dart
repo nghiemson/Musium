@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:musium/features/song/controller/song_controller.dart';
+import 'package:musium/features/playlist/controller/playlist_controller.dart';
 import 'package:musium/theme/app_text_style.dart';
 import 'package:musium/theme/gen/assets.gen.dart';
 import 'package:musium/theme/gen/colors.gen.dart';
 
-class SleepTimerScreen extends GetView<SongController> {
+class SleepTimerScreen extends GetView<PlaylistController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

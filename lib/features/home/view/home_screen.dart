@@ -34,7 +34,7 @@ class HomeScreen extends GetView<HomeController> {
               Row(
                 children: [
                   GestureDetector(
-                    onTap: () {},
+                    onTap: controller.goToStatsScreen,
                     child: SvgPicture.asset(Assets.iconsStats.path),
                   ),
                   const SizedBox(width: 16),
@@ -48,7 +48,7 @@ class HomeScreen extends GetView<HomeController> {
                   ),
                   const SizedBox(width: 16),
                   GestureDetector(
-                    onTap: () {},
+                    onTap: controller.goToSettingsScreen,
                     child: SvgPicture.asset(Assets.iconsSettings.path),
                   ),
                   const SizedBox(width: 24)

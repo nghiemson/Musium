@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:musium/core/components/custom_gesture_detector.dart';
 import 'package:musium/features/library/controller/library_controller.dart';
 import 'package:musium/features/library/view/musium_item.dart';
 import 'package:musium/theme/app_text_style.dart';
@@ -44,64 +45,107 @@ class LibraryPage extends GetView<LibraryController> {
                   ],
                 )),
             const SizedBox(height: 16),
-            Row(
+            Obx(() => controller.currentIndex.value == 0 || controller.currentIndex.value == 2 ? Column(
               children: [
-                Container(
-                    decoration: const BoxDecoration(
-                      color: MusiumColor.primary3,
-                      shape: BoxShape.circle,
+                Row(
+                  children: [
+                    Container(
+                        decoration: const BoxDecoration(
+                          color: MusiumColor.primary3,
+                          shape: BoxShape.circle,
+                        ),
+                        child: IconButton(
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.add,
+                            size: 30,
+                            color: Colors.black,
+                          ),
+                        )),
+                    const SizedBox(width: 24),
+                    Text(
+                      'Add New Playlist',
+                      style: MusiumStyle.bodyBold.white,
                     ),
-                    child: IconButton(
-                      onPressed: () {},
-                      icon: const Icon(
-                        Icons.add,
-                        size: 30,
-                        color: Colors.black,
+                  ],
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                CustomGestureDetector(
+                  onTap: controller.goToPYourLiked,
+                  child: Row(
+                    children: [
+                      Container(
+                          decoration: const BoxDecoration(
+                            color: MusiumColor.primary3,
+                            shape: BoxShape.circle,
+                          ),
+                          child: IconButton(
+                            onPressed: () {},
+                            icon: const Icon(Icons.favorite_border,
+                                size: 30, color: Colors.black),
+                          )),
+                      const SizedBox(width: 24),
+                      Text(
+                        'Your Liked Playlists',
+                        style: MusiumStyle.bodyBold.white,
                       ),
-                    )),
-                const SizedBox(width: 24),
-                Text(
-                  'Add New Playlist',
-                  style: MusiumStyle.bodyBold.white,
+                    ],
+                  ),
                 ),
-              ],
-            ),
-            const SizedBox(
-              height: 24,
-            ),
-            Row(
-              children: [
-                Container(
-                    decoration: const BoxDecoration(
-                      color: MusiumColor.primary3,
-                      shape: BoxShape.circle,
+                const SizedBox(height: 30),
+                Row(
+                  children: [
+                    SvgPicture.asset(Assets.iconsSort.path),
+                    const SizedBox(width: 5),
+                    Text(
+                      'Recently played',
+                      style: MusiumStyle.smallBold.primary3,
                     ),
-                    child: IconButton(
-                      onPressed: () {},
-                      icon: const Icon(Icons.favorite_border,
-                          size: 30, color: Colors.black),
-                    )),
-                const SizedBox(width: 24),
-                Text(
-                  'Your Liked Playlists',
-                  style: MusiumStyle.bodyBold.white,
+                  ],
                 ),
               ],
-            ),
-            const SizedBox(height: 30),
-            Row(
+            ) : Column(
               children: [
-                SvgPicture.asset(Assets.iconsSort.path),
-                const SizedBox(width: 5),
-                Text(
-                  'Recently played',
-                  style: MusiumStyle.smallBold.primary3,
+                CustomGestureDetector(
+                  onTap: controller.goToPYourLiked,
+                  child: Row(
+                    children: [
+                      Container(
+                          decoration: const BoxDecoration(
+                            color: MusiumColor.primary3,
+                            shape: BoxShape.circle,
+                          ),
+                          child: IconButton(
+                            onPressed: () {},
+                            icon: const Icon(Icons.favorite_border,
+                                size: 30, color: Colors.black),
+                          )),
+                      const SizedBox(width: 24),
+                      Text(
+                        'Your Liked Artists',
+                        style: MusiumStyle.bodyBold.white,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 30),
+                Row(
+                  children: [
+                    SvgPicture.asset(Assets.iconsSort.path),
+                    const SizedBox(width: 5),
+                    Text(
+                      'Recently played',
+                      style: MusiumStyle.smallBold.primary3,
+                    ),
+                  ],
                 ),
               ],
-            ),
+            ),),
           ]),
           const SizedBox(height: 16),
-          Expanded(
+      Obx(() => controller.currentIndex.value == 0 || controller.currentIndex.value == 2 ? Expanded(
             child: ListView.separated(
               itemBuilder: (_, __) {
                 return MusiumItem(
@@ -114,7 +158,19 @@ class LibraryPage extends GetView<LibraryController> {
               itemCount: 5,
               shrinkWrap: true,
             ),
-          ),
+          ) :        Expanded(
+            child: ListView.separated(
+              itemBuilder: (_, __) {
+                return MusiumItem(
+                  title: 'Conan Gray',
+                  onTap: controller.goToArtist,
+                );
+              },
+              separatorBuilder: (_, __) => const SizedBox(height: 16),
+              itemCount: 5,
+              shrinkWrap: true,
+            ),
+          ),)
         ],
       ),
     );

@@ -1,9 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/services.dart';
-import 'package:get/get_utils/src/platform/platform_io.dart';
-
-import 'package:musium/core/common_layouts/common_dialog.dart';
 import 'package:musium/core/database/local_storage.dart';
 import 'package:musium/core/services/storage_service.dart';
 
@@ -18,7 +14,6 @@ class UserPrivateRepo {
     String key = KeysSecure.BOX_USERNAME,
   }) async {
     final String? value = await _secureStorage.readData(key: key);
-
     return value != null || (value ?? '').isNotEmpty ? value : null;
   }
 
@@ -28,7 +23,6 @@ class UserPrivateRepo {
   }) async {
     await _secureStorage.saveData(key: key, value: username);
     final String? savedUsername = await getUsername();
-
     return savedUsername == username;
   }
 

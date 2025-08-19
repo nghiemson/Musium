@@ -30,12 +30,7 @@ mixin Constants {
   // TODO: set for debug
   // static const baseUrl = 'https://sandbox-apim.vn/rss/1.0';
   // TODO: set for release
-  static const baseUrl = 'https://uat.api-m.digital-id.vn/rss/1.0';
-  static const String hostToHost = 'https://uat.api-m.digital-id.vn/token';
-  static const String APPLICATION_AES = 'b005c2abebbdb7a846f6f643949f49d0';
-  static const String APPLICATION_VECTOR = 'b3587f493994e002';
-  static const String HOST_TO_HOST_USERNAME = '0EjTrYUCo1e2Fs3zGB4T_vfCfmEa';
-  static const String HOST_TO_HOST_PASSWORD = 'qF4wjhoZbVvnlDTkewu8dbkkhjwa';
-  static const String HOST_TO_HOST_GRANT_TYPE = 'client_credentials';
+  static const baseUrl = 'http://165.22.184.76:5001/';
+
 
 }

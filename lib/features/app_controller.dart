@@ -73,7 +73,7 @@ class AppController extends GetxController {
 
   void _listenConnectivity(List<ConnectivityResult> result) {
     logger.w('State Connect Network: $result');
-    if (result == ConnectivityResult.none) {
+    if (result.every((element) => element == ConnectivityResult.none)) {
       CommonDialog.show('Kết nối không ổn định.\nVui lòng kiểm tra internet.');
     }
   }

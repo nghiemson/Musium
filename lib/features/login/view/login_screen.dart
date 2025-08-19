@@ -11,7 +11,7 @@ import 'package:musium/theme/app_text_style.dart';
 import 'package:musium/theme/gen/assets.gen.dart';
 import 'package:musium/theme/gen/colors.gen.dart';
 
-class LoginWithPasswordScreen extends GetView<LoginController> {
+class LoginScreen extends GetView<LoginController> {
   @override
   Widget build(BuildContext context) {
     return CommonScaffold(
@@ -32,9 +32,9 @@ class LoginWithPasswordScreen extends GetView<LoginController> {
             ),
             const SizedBox(height: 20),
             TextFieldCommon(
-              prefixIcon: SvgPicture.asset(Assets.iconsEmail.path),
-              controller: controller.emailController,
-              label: 'Email',
+              prefixIcon: SvgPicture.asset(Assets.iconsUser.path),
+              controller: controller.usernameController,
+              label: 'Username',
               labelStyle: MusiumStyle.bodyRegular.white,
               fillColor: MusiumColor.background2,
               style: MusiumStyle.bodyRegular.white,

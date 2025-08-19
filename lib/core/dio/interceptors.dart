@@ -2,8 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:musium/core/database/local_storage.dart';
-import 'package:musium/core/dio/common_model/api_response.dart';
-import 'package:musium/core/dio/common_model/login_model.dart';
 import 'package:musium/core/dio/exceptions/server_exception.dart';
 import 'package:musium/core/services/storage_service.dart';
 import 'package:musium/core/utils/constants.dart';

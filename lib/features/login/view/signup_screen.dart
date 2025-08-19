@@ -97,7 +97,7 @@ class SignUpScreen extends GetView<LoginController> {
             const SizedBox(height: 40),
             PrimaryButton(
               label: 'Sign Up',
-              onPressed: controller.login,
+              onPressed: controller.signUp,
             ),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 12),

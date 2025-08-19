@@ -12,7 +12,7 @@ import 'package:musium/features/library/view/library_page.dart';
 import 'package:musium/features/library/view/search_screen.dart';
 import 'package:musium/features/library/view/your_liked_screen.dart';
 import 'package:musium/features/login/binding/login_binding.dart';
-import 'package:musium/features/login/view/login_password_screen.dart';
+import 'package:musium/features/login/view/login_screen.dart';
 import 'package:musium/features/login/view/signup_screen.dart';
 import 'package:musium/features/onboarding/binding/onboarding_binding.dart';
 import 'package:musium/features/onboarding/view/onboarding_screen.dart';
@@ -36,7 +36,7 @@ class AppScreens {
   static final pages = [
     GetPage<dynamic>(
       name: AppRoutes.login_screen,
-      page: LoginWithPasswordScreen.new,
+      page: LoginScreen.new,
       binding: LoginBinding(),
     ),
     GetPage<dynamic>(

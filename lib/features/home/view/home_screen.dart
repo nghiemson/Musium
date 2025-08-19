@@ -30,7 +30,7 @@ class HomeScreen extends GetView<HomeController> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              BasicInfoWidget(name: 'chandrama'),
+              Obx(() => BasicInfoWidget(name: controller.userName.value)),
               Row(
                 children: [
                   GestureDetector(

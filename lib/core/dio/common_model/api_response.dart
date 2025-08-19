@@ -1,29 +1,25 @@
 class ApiResponse<T> {
-  int? code;
+  bool? success;
   String? message;
-  String? traceId;
   T? data;
 
-  ApiResponse({this.code, this.message, this.traceId, this.data});
+  ApiResponse({this.success, this.message, this.data});
 
   factory ApiResponse.fromJson(Map<String, dynamic> json) => ApiResponse(
-        code: json['code'] as int?,
+        success: json['success'] as bool?,
         message: json['message'] as String?,
-        traceId: json['traceId'] as String?,
         data: json['data'] as T?,
       );
 
   factory ApiResponse.error({required T data, String message = 'Có lỗi xảy ra'}) => ApiResponse(
-    code: 0,
+    success: false,
     message: message,
-    traceId: '',
     data: data,
   );
 
   Map<String, dynamic> toJson() => {
-        'code': code,
+        'success': success,
         'message': message,
-        'traceId': traceId,
         'data': data,
       };
 }

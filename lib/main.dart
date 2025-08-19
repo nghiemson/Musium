@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:get/get.dart';
 import 'package:musium/core/common_layouts/custom_loading_widget.dart';
@@ -51,6 +52,12 @@ class _MyAppState extends State<MyApp> {
       transitionDuration: const Duration(milliseconds: 100),
       getPages: AppScreens.pages,
       initialRoute: AppRoutes.onboarding_screen,
+      builder: EasyLoading.init(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: const TextScaler.linear(1)),
+          child: child ?? Container(),
+        ),
+      ),
     );
   }
 }

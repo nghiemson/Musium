@@ -6,6 +6,7 @@ import 'package:musium/core/components/primary_button.dart';
 import 'package:musium/core/components/secondary_button.dart';
 import 'package:musium/core/extensions/typedef.dart';
 import 'package:musium/theme/app_text_style.dart';
+import 'package:musium/theme/gen/colors.gen.dart';
 
 class CommonDialog {
   static void show(String content, {
@@ -46,6 +47,7 @@ class CommonDialogBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
+      backgroundColor: MusiumColor.background2,
       insetAnimationDuration: const Duration(milliseconds: 245),
       elevation: 0,
       insetPadding: const EdgeInsets.all(20),
@@ -61,13 +63,13 @@ class CommonDialogBody extends StatelessWidget {
               children: [
                 Text(
                   title ?? 'Thông báo',
-                  style: MusiumStyle.bodySemiBold.textPrimary,
+                  style: MusiumStyle.bodySemiBold.textPrimary.white,
                 ),
                 const SizedBox(height: 10),
                 Text(
                   content,
                   textAlign: TextAlign.center,
-                  style: MusiumStyle.bodyRegular.textSecondary,
+                  style: MusiumStyle.bodyRegular.textSecondary.white,
                 ),
               ],
             ),

@@ -4,9 +4,12 @@ import 'package:musium/core/routes/app_routes.dart';
 import 'package:musium/features/explore/view/explore_page.dart';
 import 'package:musium/features/home/view/home_screen.dart';
 import 'package:musium/features/library/view/library_page.dart';
+import 'package:musium/features/login/repository/user_private_repository.dart';
 
 class HomeController extends GetxController with GetTickerProviderStateMixin {
 
+  UserPrivateRepo userPrivateRepo = UserPrivateRepo();
+  RxString userName = ''.obs;
   ScrollController scrollController = ScrollController();
   final _currentPrimaryIndex = 0.obs;
   int get currentPrimaryIndex => _currentPrimaryIndex.value;
@@ -31,8 +34,9 @@ class HomeController extends GetxController with GetTickerProviderStateMixin {
   }
 
   @override
-  void onInit() {
+  Future<void> onInit() async {
     super.onInit();
+    userName.value = await UserPrivateRepo().getUsername() ?? '';
     primaryTabController = TabController(length: 3, vsync: this);
     primaryTabController.addListener(() {
       primaryIndex = primaryTabController.index;

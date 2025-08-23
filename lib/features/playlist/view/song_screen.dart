@@ -1,15 +1,17 @@
 import 'dart:math' as math;
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:musium/core/components/custom_gesture_detector.dart';
 import 'package:musium/features/playlist/controller/playlist_controller.dart';
 import 'package:musium/theme/app_text_style.dart';
-import 'package:musium/theme/gen/assets.gen.dart';
 import 'package:musium/theme/gen/colors.gen.dart';
 
 class SongScreen extends GetView<PlaylistController> {
   @override
   Widget build(BuildContext context) {
+    final track = controller.selectedSong;
+
     return SafeArea(
       child: Scaffold(
         backgroundColor: MusiumColor.background1,
@@ -30,7 +32,7 @@ class SongScreen extends GetView<PlaylistController> {
                     Row(
                       children: [
                         Text(
-                          'Lofi Loft',
+                          track?.album?.name ?? '',
                           style: MusiumStyle.xSmallBold.primary1,
                         ),
                         const SizedBox(width: 4),
@@ -56,20 +58,20 @@ class SongScreen extends GetView<PlaylistController> {
               ]),
               const SizedBox(height: 20),
               Center(
-                child: Image.asset(
-                  Assets.imagesLauncherIcon.path,
+                child: CachedNetworkImage(
+                  imageUrl: track?.album?.images.first.url ?? '',
                   width: Get.width / 1.2,
                 ),
               ),
               const SizedBox(height: 12),
               Text(
-                'grainy days',
+                track?.name ?? '',
                 style: MusiumStyle.titleBold.white,
               ),
               Row(
                 children: [
                   Text(
-                    'moody.',
+                    track?.artists.first?.name ?? '',
                     style: MusiumStyle.bodyBold.textPrimary,
                   ),
                   const Spacer(),
@@ -107,7 +109,7 @@ class SongScreen extends GetView<PlaylistController> {
                   ),
                   const Spacer(),
                   Text(
-                    '3:00',
+                    controller.formatDuration(track?.durationMs ?? 0),
                     style: MusiumStyle.xSmallBold.textPrimary,
                   )
                 ],

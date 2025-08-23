@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:musium/core/components/custom_gesture_detector.dart';
@@ -7,14 +8,22 @@ import 'package:musium/theme/app_text_style.dart';
 import 'package:musium/theme/gen/colors.gen.dart';
 
 class MusiumItem extends StatelessWidget {
-  const MusiumItem(
-      {super.key, required this.title, this.subtitle, required this.onTap, this.height, this.hasMenu = false,});
+  const MusiumItem({
+    super.key,
+    required this.title,
+    this.subtitle,
+    required this.onTap,
+    this.height,
+    this.hasMenu = false,
+    this.image,
+  });
 
-  final String title;
+  final String? title;
   final String? subtitle;
   final Callback onTap;
   final double? height;
   final bool hasMenu;
+  final String? image;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +41,8 @@ class MusiumItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(5),
                   color: MusiumColor.white,
                 ),
-                child: Image.network('https://picsum.photos/250?image=9'),
+                child:
+                    image != null ? CachedNetworkImage(imageUrl: image!) : null,
               ),
             ),
             const SizedBox(width: 16),
@@ -42,13 +52,15 @@ class MusiumItem extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    title,
+                    title ?? '',
                     style: MusiumStyle.bodyBold.white,
                   ),
                   if (subtitle != null)
                     Text(
                       subtitle!,
                       style: MusiumStyle.semiBold.textPrimary,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                 ],
               ),

@@ -35,8 +35,7 @@ class LibraryPage extends GetView<LibraryController> {
                     icon: SvgPicture.asset(Assets.iconsSearch.path))
               ],
             ),
-            Obx(() =>
-                Row(
+            Obx(() => Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     chipItem(label: 'Playlists', index: 0),
@@ -45,132 +44,159 @@ class LibraryPage extends GetView<LibraryController> {
                   ],
                 )),
             const SizedBox(height: 16),
-            Obx(() => controller.currentIndex.value == 0 || controller.currentIndex.value == 2 ? Column(
-              children: [
-                Row(
-                  children: [
-                    Container(
-                        decoration: const BoxDecoration(
-                          color: MusiumColor.primary3,
-                          shape: BoxShape.circle,
+            Obx(
+              () => controller.currentIndex.value == 0 ||
+                      controller.currentIndex.value == 2
+                  ? Column(
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                                decoration: const BoxDecoration(
+                                  color: MusiumColor.primary3,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: IconButton(
+                                  onPressed: () {},
+                                  icon: const Icon(
+                                    Icons.add,
+                                    size: 30,
+                                    color: Colors.black,
+                                  ),
+                                )),
+                            const SizedBox(width: 24),
+                            Text(
+                              'Add New Playlist',
+                              style: MusiumStyle.bodyBold.white,
+                            ),
+                          ],
                         ),
-                        child: IconButton(
-                          onPressed: () {},
-                          icon: const Icon(
-                            Icons.add,
-                            size: 30,
-                            color: Colors.black,
+                        const SizedBox(
+                          height: 24,
+                        ),
+                        CustomGestureDetector(
+                          onTap: controller.goToPYourLiked,
+                          child: Row(
+                            children: [
+                              Container(
+                                  decoration: const BoxDecoration(
+                                    color: MusiumColor.primary3,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: IconButton(
+                                    onPressed: () {},
+                                    icon: const Icon(Icons.favorite_border,
+                                        size: 30, color: Colors.black),
+                                  )),
+                              const SizedBox(width: 24),
+                              Text(
+                                'Your Liked Playlists',
+                                style: MusiumStyle.bodyBold.white,
+                              ),
+                            ],
                           ),
-                        )),
-                    const SizedBox(width: 24),
-                    Text(
-                      'Add New Playlist',
-                      style: MusiumStyle.bodyBold.white,
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 24,
-                ),
-                CustomGestureDetector(
-                  onTap: controller.goToPYourLiked,
-                  child: Row(
-                    children: [
-                      Container(
-                          decoration: const BoxDecoration(
-                            color: MusiumColor.primary3,
-                            shape: BoxShape.circle,
+                        ),
+                        const SizedBox(height: 30),
+                        Row(
+                          children: [
+                            SvgPicture.asset(Assets.iconsSort.path),
+                            const SizedBox(width: 5),
+                            Text(
+                              'Recently played',
+                              style: MusiumStyle.smallBold.primary3,
+                            ),
+                          ],
+                        ),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        CustomGestureDetector(
+                          onTap: controller.goToPYourLiked,
+                          child: Row(
+                            children: [
+                              Container(
+                                  decoration: const BoxDecoration(
+                                    color: MusiumColor.primary3,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: IconButton(
+                                    onPressed: () {},
+                                    icon: const Icon(Icons.favorite_border,
+                                        size: 30, color: Colors.black),
+                                  )),
+                              const SizedBox(width: 24),
+                              Text(
+                                'Your Liked Artists',
+                                style: MusiumStyle.bodyBold.white,
+                              ),
+                            ],
                           ),
-                          child: IconButton(
-                            onPressed: () {},
-                            icon: const Icon(Icons.favorite_border,
-                                size: 30, color: Colors.black),
-                          )),
-                      const SizedBox(width: 24),
-                      Text(
-                        'Your Liked Playlists',
-                        style: MusiumStyle.bodyBold.white,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 30),
-                Row(
-                  children: [
-                    SvgPicture.asset(Assets.iconsSort.path),
-                    const SizedBox(width: 5),
-                    Text(
-                      'Recently played',
-                      style: MusiumStyle.smallBold.primary3,
+                        ),
+                        const SizedBox(height: 30),
+                        Row(
+                          children: [
+                            SvgPicture.asset(Assets.iconsSort.path),
+                            const SizedBox(width: 5),
+                            Text(
+                              'Recently played',
+                              style: MusiumStyle.smallBold.primary3,
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
-                  ],
-                ),
-              ],
-            ) : Column(
-              children: [
-                CustomGestureDetector(
-                  onTap: controller.goToPYourLiked,
-                  child: Row(
-                    children: [
-                      Container(
-                          decoration: const BoxDecoration(
-                            color: MusiumColor.primary3,
-                            shape: BoxShape.circle,
-                          ),
-                          child: IconButton(
-                            onPressed: () {},
-                            icon: const Icon(Icons.favorite_border,
-                                size: 30, color: Colors.black),
-                          )),
-                      const SizedBox(width: 24),
-                      Text(
-                        'Your Liked Artists',
-                        style: MusiumStyle.bodyBold.white,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 30),
-                Row(
-                  children: [
-                    SvgPicture.asset(Assets.iconsSort.path),
-                    const SizedBox(width: 5),
-                    Text(
-                      'Recently played',
-                      style: MusiumStyle.smallBold.primary3,
-                    ),
-                  ],
-                ),
-              ],
-            ),),
+            ),
           ]),
           const SizedBox(height: 16),
-      Obx(() => controller.currentIndex.value == 0 || controller.currentIndex.value == 2 ? Expanded(
-            child: ListView.separated(
-              itemBuilder: (_, __) {
-                return MusiumItem(
-                  title: 'Wiped Out!',
-                  subtitle: 'The Neighborhood',
-                  onTap: controller.goToPlayList,
-                );
-              },
-              separatorBuilder: (_, __) => const SizedBox(height: 16),
-              itemCount: 5,
-              shrinkWrap: true,
-            ),
-          ) :        Expanded(
-            child: ListView.separated(
-              itemBuilder: (_, __) {
-                return MusiumItem(
-                  title: 'Conan Gray',
-                  onTap: controller.goToArtist,
-                );
-              },
-              separatorBuilder: (_, __) => const SizedBox(height: 16),
-              itemCount: 5,
-              shrinkWrap: true,
-            ),
-          ),)
+          Obx(
+            () => controller.currentIndex.value == 0 ||
+                    controller.currentIndex.value == 2
+                ? Expanded(
+                    child: Obx(() {
+                      if (controller.isLoading.value &&
+                          controller.playlists.isEmpty) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+                      return RefreshIndicator(
+                        onRefresh: controller.refreshAll,
+                        child: ListView.separated(
+                          controller: controller.scrollController,
+                            itemBuilder: (_, index) {
+                              if (index == controller.playlists.length) {
+                                // footer loading
+                                return const Padding(
+                                  padding: EdgeInsets.symmetric(vertical: 16),
+                                  child: Center(child: CircularProgressIndicator()),
+                                );
+                              }
+                              final p = controller.playlists[index];
+                              return MusiumItem(
+                                      title: p.name ?? '',
+                                      subtitle: p.description ?? '',
+                                      onTap: () => controller.goToPlayList(playlist: p),
+                                      image: p.images?.first.url ?? '',
+                                    );
+                            },
+                            separatorBuilder: (_, __) => const SizedBox(height: 16),
+                            itemCount: controller.playlists.length + (controller.hasNext.value ? 1 : 0),),
+                      );
+                    }),
+                  )
+                : Expanded(
+                    child: ListView.separated(
+                      itemBuilder: (_, __) {
+                        return MusiumItem(
+                          title: 'Conan Gray',
+                          onTap: controller.goToArtist,
+                        );
+                      },
+                      separatorBuilder: (_, __) => const SizedBox(height: 16),
+                      itemCount: 5,
+                      shrinkWrap: true,
+                    ),
+                  ),
+          )
         ],
       ),
     );
@@ -186,7 +212,7 @@ class LibraryPage extends GetView<LibraryController> {
         backgroundColor: Colors.black,
         onSelected: (bool selected) {
           controller.currentIndex.value =
-          selected ? index : controller.currentIndex.value;
+              selected ? index : controller.currentIndex.value;
         },
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(23),
@@ -196,4 +222,3 @@ class LibraryPage extends GetView<LibraryController> {
     );
   }
 }
-

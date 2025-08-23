@@ -18,6 +18,12 @@ class LoginController extends GetxController {
   RxBool confirmObscureText = true.obs;
   UserPrivateRepo _ = UserPrivateRepo();
 
+  @override
+  void onInit() {
+    super.onInit();
+    usernameController.text = 'test1';
+    passwordController.text = 'Password123';
+  }
   void changeRememberMe() {
     rememberMe.value = !rememberMe.value;
   }

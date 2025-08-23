@@ -104,36 +104,36 @@ class BodyTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.separated(
-      itemBuilder: (_, index) {
-        return Container(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-          decoration: BoxDecoration(
-            color: MusiumColor.background2,
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: Row(
-            children: [
-              Text(
-                '#$index',
-                style: MusiumStyle.bodyBold.white,
-              ),
-              SizedBox(width: 20),
-              Flexible(
-                child: MusiumItem(
-                  title: 'grainy days',
-                  subtitle: 'moody',
-                  onTap: () {},
-                  height: 52,
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-      separatorBuilder: (_, __) => const SizedBox(height: 16),
-      itemCount: 8,
-      shrinkWrap: true,
-    );
+    final controller = Get.find<HomeController>();
+
+    return Obx(() {
+      if (controller.isLoading.value &&
+          controller.tracks.isEmpty) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      return RefreshIndicator(
+        onRefresh: controller.getTracksFirstPage,
+        child: ListView.separated(
+          controller: controller.topTracksScrollController,
+          itemBuilder: (_, index) {
+            if (index == controller.tracks.length) {
+              // footer loading
+              return const Padding(
+                padding: EdgeInsets.symmetric(vertical: 16),
+                child: Center(child: CircularProgressIndicator()),
+              );
+            }
+            final track = controller.tracks[index];
+            return MusiumItem(
+              title: track.track.name,
+              subtitle: track.track.artists.first?.name,
+              onTap: () => controller.goToSong(track: track.track),
+              image: track.track.album?.images.first.url ?? '',
+            );
+          },
+          separatorBuilder: (_, __) => const SizedBox(height: 16),
+          itemCount: controller.tracks.length + (controller.hasNext.value ? 1 : 0),),
+      );
+    });
   }
 }

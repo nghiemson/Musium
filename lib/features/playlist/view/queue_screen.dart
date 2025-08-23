@@ -6,7 +6,8 @@ import 'package:musium/core/components/custom_gesture_detector.dart';
 import 'package:musium/core/extensions/typedef.dart';
 import 'package:musium/features/library/view/musium_item.dart';
 import 'package:musium/features/playlist/controller/playlist_controller.dart';
-import 'package:musium/features/playlist/entity/song_model.dart';
+import 'package:musium/features/playlist/entity/playlist_model.dart';
+import 'package:musium/features/playlist/entity/tracks_response.dart';
 import 'package:musium/theme/app_text_style.dart';
 import 'package:musium/theme/gen/colors.gen.dart';
 
@@ -103,11 +104,11 @@ class QueueScreen extends GetView<PlaylistController> {
 class ReorderableQueueItem extends StatefulWidget {
   const ReorderableQueueItem({
     super.key,
-    required List<SongModel> items,
+    required List<Track> items,
     required this.onTap,
   }) : _items = items;
 
-  final List<SongModel> _items;
+  final List<Track> _items;
   final CallbackInt   onTap;
 
   @override
@@ -170,11 +171,11 @@ class _ReorderableQueueItemState extends State<ReorderableQueueItem> {
 class ReorderablePlaylistItem extends StatefulWidget {
   const ReorderablePlaylistItem({
     super.key,
-    required List<SongModel> items,
+    required List<PlaylistModel> items,
     required this.onTap,
   }) : _items = items;
 
-  final List<SongModel> _items;
+  final List<PlaylistModel> _items;
   final CallbackInt   onTap;
 
   @override
